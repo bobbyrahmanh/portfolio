@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="flex min-h-screen w-full items-center justify-center bg-[#EAEFFD] p-3 sm:p-5 lg:p-8"
+      className="flex min-h-screen w-full items-center justify-center bg-transparent p-3 sm:p-5 lg:p-8"
     >
       {/* Kartu Putih Utama */}
       <div className="flex min-h-[calc(100vh-1.5rem)] w-full max-w-[1440px] flex-col rounded-[24px] bg-white shadow-[0_20px_60px_-15px_rgba(16,34,47,0.08)] sm:min-h-[calc(100vh-2.5rem)] lg:min-h-[calc(100vh-4rem)]">
@@ -128,13 +128,9 @@ export default function Hero() {
                 <span className="mt-1.5 block">{profile.role}</span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]">
-                {profile.bio}
-              </p>
-
               <a
                 href="#contact"
-                className="mt-7 inline-block rounded-[6px] bg-[#3F6FF2] px-10 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2f5ee0] hover:shadow-md hover:shadow-[#3F6FF2]/30 active:translate-y-0 sm:mt-8 sm:text-base"
+                className="mt-8 inline-block rounded-[6px] bg-[#3F6FF2] px-10 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2f5ee0] hover:shadow-md hover:shadow-[#3F6FF2]/30 active:translate-y-0 sm:mt-10 sm:text-base"
               >
                 Contact
               </a>
@@ -174,10 +170,10 @@ export default function Hero() {
                     {/* Foto Bobby terpotong mengikuti lengkung blob */}
                     <image
                       href={profile.photo}
-                      x="18"
-                      y="-95"
-                      width="465"
-                      height="620"
+                      x="-12"
+                      y="-125"
+                      width="525"
+                      height="700"
                       preserveAspectRatio="xMidYMid slice"
                     />
                   </g>

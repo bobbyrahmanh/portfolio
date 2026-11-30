@@ -19,6 +19,7 @@ export type Project = {
   description: string;
   techStack: string[];
   image: string;
+  gallery?: string[];
   demoUrl: string;
   repoUrl: string;
 };
@@ -28,29 +29,43 @@ export const projects: Project[] = [
     title: "StudentsXCEOs",
     year: "2026",
     description:
-      "Worked collaboratively with fellow university students as a Frontend Developer to revamp the StudentxCEOS website, focusing on responsive UI development, improved user experience, and a modern web interface.",
-    techStack: ["Next.js", "Tailwind CSS", "Typescript"],
-    image: "/images/projects/studentsxceos.png", // TODO: letakkan screenshot projek di public/images/projects/
+      "Worked collaboratively with fellow university students as a Frontend Developer to revamp the StudentsXCEOs website, focusing on responsive UI development, improved user experience, and a modern web interface. Built reusable modular components and optimized layouts across desktop and mobile devices.",
+    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    image: "/projects/studentsxceos.png",
+    gallery: ["/projects/studentsxceos.png"], // TODO: tambahkan path screenshot lain jika ada
     demoUrl: "https://www.studentsxceos.org/",
     repoUrl: "https://github.com/diayuunr/studentsxceos-revamp",
   },
   {
-    title: "To-Do List App",
-    year: "2026",
+    title: "Joinmun",
+    year: "2025",
     description:
-      "Aplikasi to-do list interaktif sebagai latihan front-end untuk menambah, mencentang selesai, dan menghapus daftar tugas harian dengan rapi.",
-    techStack: ["HTML", "CSS", "JavaScript"],
-    image: "/images/projects/todo-list-app.png", // TODO: letakkan screenshot projek di public/images/projects/
-    demoUrl: "https://bobbyrahmanh.github.io/to-do-list-app", // TODO: ganti dengan URL live demo asli
+      "As a Junior Front-End Developer, I contributed to the development of several key sections of a landing page, including the About Us, Welcoming Remarks, and Call-to-Action (CTA) sections. I collaborated with the team to implement responsive and user-friendly interfaces, ensuring a cohesive and engaging user experience. Additionally, I focused on writing clean and maintainable code while aligning the design with the overall branding and goals of the project.",
+    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    image: "/projects/joinmun.png",
+    gallery: [], 
+    demoUrl: "https://bobbyrahmanh.github.io/to-do-list-app", 
     repoUrl: "https://github.com/bobbyrahmanh/to-do-list-app",
   },
   {
+    title: "Personal Project", // TODO: ganti dengan judul proyekmu
+    year: "2025",
+    description:
+      "Developed an interactive personal website using HTML, CSS, and JavaScript, focusing on creating a visually engaging and meaningful user experience. The project showcases my ability to structure layouts, apply custom styling, and implement smooth interactions. Designed primarily for desktop viewing, this project highlights both my front-end fundamentals and creativity in building a personalized digital experience.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/projects/pororot.png", 
+    gallery: [], 
+    demoUrl: "https://example.com", 
+    repoUrl: "https://github.com/bobbyrahmanh", 
+  },
+    {
     title: "Nama Proyek Berikutnya", // TODO: ganti dengan judul proyekmu
     year: "2026",
     description:
-      "TODO: Ceritakan singkat masalah yang kamu selesaikan, teknologi utama, dan peranmu dalam proyek ini.",
+      "TODO: Ceritakan secara singkat (2–4 kalimat) masalah yang kamu selesaikan, fitur utama yang dibangun, teknologi yang dipakai, serta peranmu di dalam proyek ini.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    image: "/images/projects/next-project.png", // TODO: letakkan screenshot projek di public/images/projects/
+    image: "/projects/signify.png", 
+    gallery: [], // TODO: opsional, tambahkan path screenshot tambahan
     demoUrl: "https://example.com", // TODO: ganti dengan URL live demo asli
     repoUrl: "https://github.com/bobbyrahmanh", // TODO: ganti dengan URL repository GitHub
   },

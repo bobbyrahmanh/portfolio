@@ -8,7 +8,7 @@ const config: Config = {
         ink: "#10222F",
         brand: "#3F6FF2",
         mist: "#EAEFFD",
-        sky: "#dbe9fd",
+        sky: "#EAEFFD",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

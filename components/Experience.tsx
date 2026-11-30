@@ -19,7 +19,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <div className="space-y-8 rounded-2xl bg-sky p-8">
+        <div className="space-y-8 rounded-2xl bg-white p-8 shadow-[0_16px_40px_-15px_rgba(16,34,47,0.08)]">
           {highlights.map((h) => (
             <div key={h.label}>
               <h3 className="font-mono text-sm text-brand">{h.label}</h3>

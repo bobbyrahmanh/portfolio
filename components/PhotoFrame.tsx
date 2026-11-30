@@ -6,7 +6,7 @@ import { profile } from "./data";
 export default function PhotoFrame() {
   const [ok, setOk] = useState(true);
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full bg-sky">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full bg-mist">
       <span className="absolute inset-0 grid place-items-center font-serif text-8xl italic text-brand/40">BH</span>
       {ok && (
         // eslint-disable-next-line @next/next/no-img-element
