@@ -1,4 +1,8 @@
+"use client";
+
 import { profile } from "./data";
+import ScrollTextReveal from "./motion/ScrollTextReveal";
+import SplitHeading from "./motion/SplitHeading";
 
 export default function About() {
   return (
@@ -66,12 +70,17 @@ export default function About() {
 
           {/* Teks About Me */}
           <div className="text-center md:text-left">
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              about me
-            </h2>
-            <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-white/90 sm:text-lg">
-              {profile.bio}
-            </p>
+            <SplitHeading
+              text="about me"
+              className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+            />
+            <ScrollTextReveal
+              mode="scrub"
+              text={profile.bio}
+              scrubStartRatio={0.88}
+              scrubEndRatio={0.35}
+              className="mt-6 max-w-xl text-base font-light leading-relaxed text-white/90 sm:text-lg"
+            />
           </div>
         </div>
       </div>

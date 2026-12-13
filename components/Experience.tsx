@@ -7,6 +7,8 @@ import {
   type Certification,
   type Experience,
 } from "./data";
+import ScrollTextReveal from "./motion/ScrollTextReveal";
+import SplitHeading from "./motion/SplitHeading";
 
 function OrgBadge({
   org,
@@ -61,7 +63,7 @@ function RoleItem({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="mt-2.5 first:mt-1.5">
+    <ScrollTextReveal as="div" mode="block" delayMs={80} className="mt-2.5 first:mt-1.5">
       <p className="text-xs font-normal text-[#10222F]/50">
         {period}
       </p>
@@ -82,7 +84,7 @@ function RoleItem({
       >
         {expanded ? "Show less" : "Show more"}
       </button>
-    </div>
+    </ScrollTextReveal>
   );
 }
 
@@ -96,12 +98,11 @@ export default function ExperienceSection() {
       <div className="mx-auto max-w-[1280px]">
         <div className="max-w-2xl">
           {/* Judul Section */}
-          <h2
+          <SplitHeading
             id="experience-heading"
+            text="Experience"
             className="mb-10 text-3xl font-bold tracking-tight text-[#10222F] sm:mb-12 sm:text-4xl lg:text-[2.75rem]"
-          >
-            Experience
-          </h2>
+          />
 
           {/* Timeline langsung tanpa kartu putih — tetap rata kiri, lebar kanan dipersempit */}
           <div className="relative">
@@ -132,9 +133,12 @@ export default function ExperienceSection() {
                         : "mb-8 border-b border-dashed border-[#10222F]/15 pb-8"
                     }`}
                   >
-                    <h3 className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg">
-                      {exp.org}
-                    </h3>
+                    <ScrollTextReveal
+                      as="h3"
+                      mode="words"
+                      text={exp.org}
+                      className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg"
+                    />
 
                     <div className="space-y-5">
                       {exp.roles.map((role, rIdx) => (
@@ -155,12 +159,11 @@ export default function ExperienceSection() {
 
           {/* Certification Subsection */}
           <div id="certification" className="mt-16 sm:mt-20">
-            <h2
+            <SplitHeading
               id="certification-heading"
+              text="Certification"
               className="mb-8 text-3xl font-bold tracking-tight text-[#10222F] sm:mb-10 sm:text-4xl lg:text-[2.75rem]"
-            >
-              Certification
-            </h2>
+            />
 
             <ol className="space-y-6">
               {certifications.map((cert: Certification, index: number) => {
@@ -178,16 +181,22 @@ export default function ExperienceSection() {
                       />
                     </div>
 
-                    <div
+                    <ScrollTextReveal
+                      as="div"
+                      mode="block"
+                      delayMs={index * 90}
                       className={`min-w-0 flex-1 ${
                         isLast
                           ? "pb-2"
                           : "border-b border-dashed border-[#10222F]/15 pb-6"
                       }`}
                     >
-                      <h3 className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg">
-                        {cert.name}
-                      </h3>
+                      <ScrollTextReveal
+                        as="h3"
+                        mode="words"
+                        text={cert.name}
+                        className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg"
+                      />
                       <p className="mt-0.5 text-xs font-medium text-[#10222F]/75 sm:text-sm">
                         {cert.issuer}
                       </p>
@@ -204,7 +213,7 @@ export default function ExperienceSection() {
                           Show credential ↗
                         </a>
                       )}
-                    </div>
+                    </ScrollTextReveal>
                   </li>
                 );
               })}

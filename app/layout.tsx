@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import CustomCursor from "@/components/motion/CustomCursor";
 import "./globals.css";
 
 const sans = Poppins({
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <CustomCursor />
+        {children}
+      </body>
     </html>
   );
 }

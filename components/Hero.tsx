@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "./data";
+import { ANIMATION_CONFIG } from "./motion/animationConfig";
+import { usePrefersReducedMotion } from "./motion/usePrefersReducedMotion";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -14,6 +16,51 @@ const navItems = [
 export default function Hero() {
   const [activeNav, setActiveNav] = useState("Home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const heroTextRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setRevealed(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setRevealed(true), 80);
+
+    let rafId: number | null = null;
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        if (!heroTextRef.current) return;
+        const y = window.scrollY;
+        if (y > window.innerHeight) return;
+        const shiftY = y * -0.14;
+        const fade = Math.max(1 - y / (window.innerHeight * 0.85), 0.15);
+        heroTextRef.current.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+        heroTextRef.current.style.opacity = fade.toFixed(3);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [reducedMotion]);
+
+  const heroLineStyle = (idx: number): React.CSSProperties =>
+    reducedMotion
+      ? {}
+      : {
+          transform: revealed ? "translate3d(0, 0%, 0)" : "translate3d(0, 112%, 0)",
+          opacity: revealed ? 1 : 0,
+          transitionProperty: "transform, opacity",
+          transitionDuration: "720ms",
+          transitionTimingFunction: ANIMATION_CONFIG.easings.reveal,
+          transitionDelay: `${idx * 110}ms`,
+        };
 
   return (
     <section
@@ -118,18 +165,32 @@ export default function Hero() {
         <div className="flex flex-1 flex-col justify-between px-6 py-10 sm:px-12 sm:py-12 lg:px-24 lg:py-16">
           <div className="my-auto grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] lg:gap-14">
             {/* Kolom Kiri: Teks & Tombol Contact */}
-            <div className="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left">
+            <div
+              ref={heroTextRef}
+              className="order-2 flex flex-col items-center text-center will-change-[transform,opacity] md:order-1 md:items-start md:text-left"
+            >
               <h1 className="text-3xl font-bold leading-[1.22] tracking-tight text-[#10222F] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
-                <span className="block">Hi,</span>
-                <span className="mt-1.5 block">
-                  I&apos;am{" "}
-                  <span className="text-[#3F6FF2]">{profile.shortName}</span>
+                <span className="block overflow-hidden pb-1">
+                  <span style={heroLineStyle(0)} className="block will-change-[transform,opacity]">
+                    Hi,
+                  </span>
                 </span>
-                <span className="mt-1.5 block">{profile.role}</span>
+                <span className="mt-0.5 block overflow-hidden pb-1">
+                  <span style={heroLineStyle(1)} className="block will-change-[transform,opacity]">
+                    I&apos;am{" "}
+                    <span className="text-[#3F6FF2]">{profile.shortName}</span>
+                  </span>
+                </span>
+                <span className="mt-0.5 block overflow-hidden pb-1">
+                  <span style={heroLineStyle(2)} className="block will-change-[transform,opacity]">
+                    {profile.role}
+                  </span>
+                </span>
               </h1>
 
               <a
                 href="#contact"
+                style={heroLineStyle(3)}
                 className="mt-8 inline-block rounded-[6px] bg-[#3F6FF2] px-10 py-3.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2f5ee0] hover:shadow-md hover:shadow-[#3F6FF2]/30 active:translate-y-0 sm:mt-10 sm:text-base"
               >
                 Contact

@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { profile } from "./data";
+import ScrollTextReveal from "./motion/ScrollTextReveal";
+import SplitHeading from "./motion/SplitHeading";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -54,14 +56,18 @@ export default function Contact() {
           {/* Kolom Kiri: Judul & Info Kontak */}
           <div className="flex flex-col justify-between">
             <div>
-              <h2
+              <SplitHeading
                 id="contact-heading"
+                text="Contact Form"
                 className="text-3xl font-bold tracking-tight text-[#10222F] sm:text-4xl lg:text-[2.75rem]"
-              >
-                Contact Form
-              </h2>
+              />
 
-              <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]">
+              <ScrollTextReveal
+                as="p"
+                mode="block"
+                delayMs={110}
+                className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]"
+              >
                 Please contact me directly at{" "}
                 <a
                   href={`mailto:${profile.email}`}
@@ -70,11 +76,15 @@ export default function Contact() {
                   {profile.email}
                 </a>{" "}
                 or drop your info here.
-              </p>
+              </ScrollTextReveal>
 
-              <p className="mt-6 text-xs font-light text-[#10222F]/55 sm:text-sm">
-                Your data will not be shared with anyone else.
-              </p>
+              <ScrollTextReveal
+                as="p"
+                mode="words"
+                delayMs={200}
+                text="Your data will not be shared with anyone else."
+                className="mt-6 text-xs font-light text-[#10222F]/55 sm:text-sm"
+              />
             </div>
           </div>
 

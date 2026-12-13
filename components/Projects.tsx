@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projects, type Project } from "./data";
+import ScrollTextReveal from "./motion/ScrollTextReveal";
+import SplitHeading from "./motion/SplitHeading";
 
 function ImageWithFallback({
   src,
@@ -297,15 +299,17 @@ export default function Projects() {
       <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
           <div>
-            <h2
+            <SplitHeading
               id="works-heading"
+              text="projects"
               className="text-3xl font-bold tracking-tight text-[#10222F] sm:text-4xl lg:text-[2.75rem]"
-            >
-              projects
-            </h2>
-            <p className="mt-2 max-w-xl text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]">
-              Click on a project image to view full details, tech stack, and demo links.
-            </p>
+            />
+            <ScrollTextReveal
+              mode="words"
+              delayMs={120}
+              text="Click on a project image to view full details, tech stack, and demo links."
+              className="mt-2 max-w-xl text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]"
+            />
           </div>
 
           {/* Tombol Panah Kiri/Kanan (Desktop & Tablet) */}
@@ -369,6 +373,7 @@ export default function Projects() {
               <button
                 key={project.title}
                 type="button"
+                data-cursor="project"
                 ref={(el) => {
                   slideRefs.current[index] = el;
                 }}
