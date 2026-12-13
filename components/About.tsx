@@ -1,32 +1,34 @@
-import Marquee from "./Marquee";
 import { profile } from "./data";
 
 export default function About() {
   return (
-    <section id="about" className="relative mt-10 bg-transparent text-white sm:mt-14">
-      {/* Lengkungan abstrak atas */}
-      <div aria-hidden="true" className="w-full overflow-hidden leading-none">
+    <section id="about" className="relative bg-transparent text-white">
+      {/* Lengkungan asimetris atas — sisi kiri meleleh naik menembus ke bawah section Projects */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-0 -mb-px -mt-24 w-full overflow-hidden leading-none text-brand sm:-mt-32 lg:-mt-48"
+      >
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 300"
           preserveAspectRatio="none"
-          className="block h-14 w-full sm:h-20 lg:h-24"
+          className="block h-40 w-full sm:h-52 lg:h-72"
         >
           <path
-            fill="#3F6FF2"
-            d="M0,72 C190,130 380,8 610,48 C830,86 1010,12 1220,36 C1330,48 1395,72 1440,62 L1440,120 L0,120 Z"
+            fill="currentColor"
+            d="M0,300 L0,12 C110,0 195,44 305,120 C420,198 515,148 650,196 C795,246 910,272 1060,256 C1200,242 1315,280 1440,288 L1440,300 Z"
           />
         </svg>
       </div>
 
       {/* Isi utama About Me */}
-      <div className="relative overflow-hidden bg-brand px-6 py-20 sm:py-24 md:px-12 lg:py-32">
+      <div className="relative overflow-hidden bg-brand px-6 py-36 sm:py-44 md:px-12 lg:py-44">
         <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* Blob kecil warna putih untuk foto */}
           <div className="flex justify-center">
             <div className="relative w-56 sm:w-64 md:w-72">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={profile.photo}
+                src={profile.memoji}
                 alt={`Foto ${profile.name}`}
                 className="sr-only"
               />
@@ -50,12 +52,12 @@ export default function About() {
                     d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"
                   />
                   <image
-                    href={profile.photo}
-                    x="-12"
-                    y="-125"
-                    width="525"
-                    height="700"
-                    preserveAspectRatio="xMidYMid slice"
+                    href={profile.memoji}
+                    x="24"
+                    y="18"
+                    width="430"
+                    height="540"
+                    preserveAspectRatio="xMidYMid meet"
                   />
                 </g>
               </svg>
@@ -74,21 +76,19 @@ export default function About() {
         </div>
       </div>
 
-      {/* Marquee Tech Stack di bagian bawah About Me */}
-      <div className="bg-brand pb-2">
-        <Marquee />
-      </div>
-
-      {/* Lengkungan abstrak bawah */}
-      <div aria-hidden="true" className="w-full overflow-hidden leading-none">
+      {/* Lengkungan asimetris bawah — sisi kanan meleleh menembus masuk ke section Experience */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-0 -mb-24 -mt-px w-full overflow-hidden leading-none text-brand sm:-mb-32 lg:-mb-48"
+      >
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 300"
           preserveAspectRatio="none"
-          className="block h-14 w-full sm:h-20 lg:h-24"
+          className="block h-40 w-full sm:h-52 lg:h-72"
         >
           <path
-            fill="#3F6FF2"
-            d="M0,0 L1440,0 L1440,56 C1250,115 1040,18 820,66 C590,116 340,16 140,74 C75,92 30,86 0,72 Z"
+            fill="currentColor"
+            d="M0,0 L1440,0 L1440,288 C1330,308 1245,256 1135,180 C1020,102 925,152 790,104 C645,54 530,28 380,44 C240,58 125,20 0,12 Z"
           />
         </svg>
       </div>

@@ -2,15 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-brand: #3F6FF2;
+  --color-brand-rgb: 63, 111, 242;
+  --color-ink: #10222F;
+  --color-mist: #EAEFFD;
+}
+
 html { scroll-behavior: smooth; }
 body { @apply bg-mist text-ink antialiased; }
-:focus-visible { outline: 2px solid #3F6FF2; outline-offset: 3px; }
-::selection { background: #3F6FF2; color: #fff; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+::selection { background: var(--color-brand); color: #fff; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+@keyframes skill-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
+}
+
+.animate-skill-float {
+  animation: skill-float 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-orbit { animation: none; }
+  .animate-marquee,
+  .animate-orbit,
+  .animate-skill-float {
+    animation: none !important;
+  }
 }

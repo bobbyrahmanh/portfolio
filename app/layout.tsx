@@ -11,8 +11,8 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "ital
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Bobby Rahman Hartanto — Full Stack Developer",
-  description: "Portofolio Bobby Rahman Hartanto, Full Stack Developer dan mahasiswa Ilmu Komputer UGM.",
+  title: "Bobby Rahman Hartanto — Software Engineer",
+  description: "Portofolio Bobby Rahman Hartanto, Software Engineer dan mahasiswa Ilmu Komputer UGM.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

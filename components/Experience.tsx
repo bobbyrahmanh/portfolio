@@ -1,31 +1,215 @@
-import { experiences, highlights } from "./data";
+"use client";
 
-export default function Experience() {
+import { useState } from "react";
+import {
+  certifications,
+  experiences,
+  type Certification,
+  type Experience,
+} from "./data";
+
+function OrgBadge({
+  org,
+  logo,
+  logoFit = "cover",
+}: {
+  org: string;
+  logo?: string;
+  logoFit?: "cover" | "contain";
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  const initials = org
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+
   return (
-    <section id="experience" className="px-6 py-28 md:px-24">
-      <h2 className="mb-16 text-6xl font-semibold leading-[0.9] tracking-display md:text-8xl">
-        Where I&apos;ve <span className="font-serif font-normal italic">contributed.</span>
-      </h2>
-      <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr]">
-        <ol className="border-l border-brand/40">
-          {experiences.map((e) => (
-            <li key={e.role + e.org} className="relative pb-12 pl-8 last:pb-0">
-              <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-brand" />
-              <p className="font-mono text-sm text-brand">{e.period}</p>
-              <h3 className="mt-1 text-2xl font-medium tracking-tighter">{e.role}, {e.org}</h3>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-ink/75">
-                {e.points.map((pt) => <li key={pt}>{pt}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <div className="space-y-8 rounded-2xl bg-white p-8 shadow-[0_16px_40px_-15px_rgba(16,34,47,0.08)]">
-          {highlights.map((h) => (
-            <div key={h.label}>
-              <h3 className="font-mono text-sm text-brand">{h.label}</h3>
-              <ul className="mt-2 space-y-1">{h.items.map((i) => <li key={i}>{i}</li>)}</ul>
-            </div>
-          ))}
+    <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#10222F]/12 bg-white shadow-sm sm:h-14 sm:w-14">
+      {logo && !imgError ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={logo}
+          alt={`Logo ${org}`}
+          onError={() => setImgError(true)}
+          className={
+            logoFit === "contain"
+              ? "h-full w-full object-contain p-2"
+              : "h-full w-full rounded-full object-cover"
+          }
+        />
+      ) : (
+        <span className="text-xs font-bold tracking-tight text-[#10222F] sm:text-sm">
+          {initials || "EX"}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function RoleItem({
+  period,
+  title,
+  description,
+}: {
+  period: string;
+  title: string;
+  description: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className="mt-2.5 first:mt-1.5">
+      <p className="text-xs font-normal text-[#10222F]/50">
+        {period}
+      </p>
+      <h4 className="mt-0.5 text-xs font-semibold text-[#10222F] sm:text-sm">
+        {title}
+      </h4>
+      <p
+        className={`mt-1 text-xs font-light leading-relaxed text-[#10222F]/70 sm:text-[13px] ${
+          expanded ? "" : "line-clamp-1"
+        }`}
+      >
+        {description}
+      </p>
+      <button
+        type="button"
+        onClick={() => setExpanded((prev) => !prev)}
+        className="mt-1 text-xs font-medium text-[#10222F] transition-colors hover:text-[#3F6FF2]"
+      >
+        {expanded ? "Show less" : "Show more"}
+      </button>
+    </div>
+  );
+}
+
+export default function ExperienceSection() {
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="relative z-10 px-4 py-20 sm:px-8 sm:py-24 lg:px-16 lg:py-28"
+    >
+      <div className="mx-auto max-w-[1280px]">
+        <div className="max-w-2xl">
+          {/* Judul Section */}
+          <h2
+            id="experience-heading"
+            className="mb-10 text-3xl font-bold tracking-tight text-[#10222F] sm:mb-12 sm:text-4xl lg:text-[2.75rem]"
+          >
+            Experience
+          </h2>
+
+          {/* Timeline langsung tanpa kartu putih — tetap rata kiri, lebar kanan dipersempit */}
+          <div className="relative">
+          {/* Garis vertikal tipis melewati tengah setiap logo bulat */}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-6 top-0 w-px bg-[#10222F]/12 sm:left-7"
+          />
+
+          <ol className="space-y-0">
+            {experiences.map((exp: Experience, index: number) => {
+              const isLast = index === experiences.length - 1;
+              return (
+                <li
+                  key={exp.org + index}
+                  className="relative flex items-start gap-5 sm:gap-7"
+                >
+                  {/* Badge Logo Bulat di Kiri */}
+                  <div className="pt-1">
+                    <OrgBadge org={exp.org} logo={exp.logo} logoFit={exp.logoFit} />
+                  </div>
+
+                  {/* Konten Organisasi & Daftar Peran */}
+                  <div
+                    className={`min-w-0 flex-1 ${
+                      isLast
+                        ? "pb-2"
+                        : "mb-8 border-b border-dashed border-[#10222F]/15 pb-8"
+                    }`}
+                  >
+                    <h3 className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg">
+                      {exp.org}
+                    </h3>
+
+                    <div className="space-y-5">
+                      {exp.roles.map((role, rIdx) => (
+                        <RoleItem
+                          key={role.title + role.period + rIdx}
+                          period={role.period}
+                          title={role.title}
+                          description={role.description}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+            </ol>
+          </div>
+
+          {/* Certification Subsection */}
+          <div id="certification" className="mt-16 sm:mt-20">
+            <h2
+              id="certification-heading"
+              className="mb-8 text-3xl font-bold tracking-tight text-[#10222F] sm:mb-10 sm:text-4xl lg:text-[2.75rem]"
+            >
+              Certification
+            </h2>
+
+            <ol className="space-y-6">
+              {certifications.map((cert: Certification, index: number) => {
+                const isLast = index === certifications.length - 1;
+                return (
+                  <li
+                    key={cert.name + index}
+                    className="relative flex items-start gap-5 sm:gap-7"
+                  >
+                    <div className="pt-0.5">
+                      <OrgBadge
+                        org={cert.issuer}
+                        logo={cert.logo}
+                        logoFit={cert.logoFit ?? "contain"}
+                      />
+                    </div>
+
+                    <div
+                      className={`min-w-0 flex-1 ${
+                        isLast
+                          ? "pb-2"
+                          : "border-b border-dashed border-[#10222F]/15 pb-6"
+                      }`}
+                    >
+                      <h3 className="text-base font-bold tracking-tight text-[#10222F] sm:text-lg">
+                        {cert.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs font-medium text-[#10222F]/75 sm:text-sm">
+                        {cert.issuer}
+                      </p>
+                      <p className="mt-1 text-xs font-normal text-[#10222F]/50">
+                        {cert.period}
+                      </p>
+                      {cert.credentialUrl && (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#3F6FF2] transition-opacity hover:underline"
+                        >
+                          Show credential ↗
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

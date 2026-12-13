@@ -3,20 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projects, type Project } from "./data";
 
-function renderAccentedTitle(title: string) {
-  const words = title.trim().split(/\s+/);
-  if (words.length <= 1) {
-    return <span className="text-[#10222F]">{title}</span>;
-  }
-  const lastWord = words.pop();
-  return (
-    <>
-      <span className="text-[#10222F]">{words.join(" ")} </span>
-      <span className="text-[#3F6FF2]">{lastWord}</span>
-    </>
-  );
-}
-
 function ImageWithFallback({
   src,
   alt,
@@ -93,7 +79,7 @@ function ImageWithFallback({
       </div>
 
       <p className="relative z-10 text-xs font-light text-[#10222F]/55">
-        Tambahkan screenshot di <span className="font-medium text-[#10222F]/75">public{src}</span>
+        Add screenshot at <span className="font-medium text-[#10222F]/75">public{src}</span>
       </p>
     </div>
   );
@@ -176,18 +162,6 @@ export default function Projects() {
       lastTriggerRef.current?.focus();
     });
   }, []);
-
-  const switchDrawerProject = useCallback(
-    (delta: number) => {
-      if (selectedIndex === null) return;
-      const total = projects.length;
-      const nextIdx = ((selectedIndex + delta) % total + total) % total;
-      setSelectedIndex(nextIdx);
-      scrollToIndex(nextIdx);
-      lastTriggerRef.current = slideRefs.current[nextIdx];
-    },
-    [selectedIndex, scrollToIndex]
-  );
 
   // Kunci scroll halaman utama, fokus ke drawer, focus trap, & tutup dengan Esc
   useEffect(() => {
@@ -317,7 +291,7 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="works-heading"
-      className="relative mb-12 flex min-h-screen flex-col justify-center overflow-x-clip bg-transparent py-12 sm:mb-16 sm:py-16"
+      className="relative z-10 mb-28 flex min-h-screen flex-col justify-center overflow-x-clip bg-transparent py-12 sm:mb-36 sm:py-16 lg:mb-60"
     >
       {/* Header Section */}
       <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-16">
@@ -330,7 +304,7 @@ export default function Projects() {
               projects
             </h2>
             <p className="mt-2 max-w-xl text-sm font-light leading-relaxed text-[#10222F]/70 sm:text-[15px]">
-              Klik gambar proyek untuk melihat detail lengkap, tech stack, dan tautan demo.
+              Click on a project image to view full details, tech stack, and demo links.
             </p>
           </div>
 
@@ -339,7 +313,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => scrollToIndex(activeIndex - 1)}
-              aria-label="Proyek sebelumnya"
+              aria-label="Previous project"
               className="grid h-11 w-11 place-items-center rounded-full border border-[#3F6FF2]/25 bg-white text-[#10222F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3F6FF2] hover:bg-[#3F6FF2] hover:text-white hover:shadow-md hover:shadow-[#3F6FF2]/25 active:translate-y-0"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
@@ -349,7 +323,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => scrollToIndex(activeIndex + 1)}
-              aria-label="Proyek berikutnya"
+              aria-label="Next project"
               className="grid h-11 w-11 place-items-center rounded-full border border-[#3F6FF2]/25 bg-white text-[#10222F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3F6FF2] hover:bg-[#3F6FF2] hover:text-white hover:shadow-md hover:shadow-[#3F6FF2]/25 active:translate-y-0"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
@@ -364,7 +338,7 @@ export default function Projects() {
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Galeri proyek portofolio"
+        aria-label="Portfolio project gallery"
         tabIndex={0}
         onKeyDown={handleSliderKeyDown}
         onMouseEnter={() => setIsPaused(true)}
@@ -382,7 +356,7 @@ export default function Projects() {
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={endMouseDrag}
-          className={`no-scrollbar flex items-center gap-6 overflow-x-auto px-[7vw] py-8 sm:gap-8 sm:px-[14vw] md:px-[18vw] lg:gap-10 lg:px-[calc(50%-320px)] xl:px-[calc(50%-350px)] ${
+          className={`no-scrollbar flex items-center gap-3 overflow-x-auto px-[5vw] py-8 sm:gap-4 sm:px-[11vw] md:px-[14vw] lg:gap-5 lg:px-[calc(50%-360px)] xl:px-[calc(50%-400px)] ${
             isDragging
               ? "cursor-grabbing select-none snap-none scroll-auto"
               : "cursor-grab snap-x snap-mandatory scroll-smooth"
@@ -390,7 +364,6 @@ export default function Projects() {
         >
           {projects.map((project, index) => {
             const isActive = index === activeIndex;
-            const tiltClass = index % 2 === 0 ? "-rotate-[1deg]" : "rotate-[1deg]";
 
             return (
               <button
@@ -409,24 +382,22 @@ export default function Projects() {
                 }}
                 aria-label={
                   isActive
-                    ? `Lihat detail proyek ${project.title}`
-                    : `Geser ke proyek ${project.title}`
+                    ? `View details for ${project.title}`
+                    : `Slide to ${project.title}`
                 }
                 aria-current={isActive ? "true" : undefined}
-                className={`group relative w-[86vw] shrink-0 snap-center cursor-pointer text-left transition-all duration-500 ease-out focus-visible:outline-none sm:w-[72vw] md:w-[64vw] lg:w-[640px] xl:w-[700px] ${
+                className={`group relative w-[90vw] shrink-0 snap-center cursor-pointer text-left transition-all duration-500 ease-out focus-visible:outline-none sm:w-[78vw] md:w-[72vw] lg:w-[720px] xl:w-[800px] ${
                   isActive
                     ? "z-10 scale-100 opacity-100"
-                    : "z-0 scale-[0.88] opacity-55 hover:opacity-85"
+                    : "z-0 scale-[0.92] opacity-55 hover:opacity-85"
                 }`}
               >
                 {/* Bingkai Gambar Utama — ukuran mengikuti proporsi asli gambar */}
-                <div
-                  className={`relative w-full overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_22px_55px_-15px_rgba(16,34,47,0.14)] ring-1 ring-[#10222F]/5 transition-all duration-500 ease-out group-hover:-translate-y-1.5 group-hover:rotate-0 group-hover:shadow-[0_30px_70px_-15px_rgba(63,111,242,0.28)] group-focus-visible:ring-4 group-focus-visible:ring-[#3F6FF2] ${tiltClass}`}
-                >
-                  <div className="relative w-full overflow-hidden rounded-[16px]">
+                <div className="relative w-full overflow-hidden rounded-[12px] bg-white p-4 shadow-[0_22px_55px_-15px_rgba(16,34,47,0.14)] ring-1 ring-[#10222F]/5 transition-all duration-500 ease-out group-hover:-translate-y-1.5 group-hover:shadow-[0_30px_70px_-15px_rgba(63,111,242,0.28)] group-focus-visible:ring-4 group-focus-visible:ring-[#3F6FF2] sm:p-5">
+                  <div className="relative w-full overflow-hidden rounded-[8px]">
                     <ImageWithFallback
                       src={project.image}
-                      alt={`Screenshot proyek ${project.title}`}
+                      alt={`Screenshot of ${project.title}`}
                       title={project.title}
                       year={project.year}
                       className="transition-transform duration-500 ease-out group-hover:scale-[1.02]"
@@ -435,7 +406,7 @@ export default function Projects() {
                     {/* Pill kecil di pojok kanan bawah saat hover tanpa overlay biru */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-end px-3 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
                       <span className="inline-flex translate-y-1.5 items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-[#10222F] shadow-md ring-1 ring-[#10222F]/5 transition-transform duration-300 group-hover:translate-y-0">
-                        Lihat Detail
+                        View Details
                         <svg
                           className="h-3.5 w-3.5 text-[#3F6FF2]"
                           fill="none"
@@ -460,7 +431,7 @@ export default function Projects() {
 
         {/* Indikator Titik / Progress & Petunjuk */}
         <div className="mt-2 flex flex-col items-center gap-2.5 px-6">
-          <div className="flex items-center gap-2.5" role="tablist" aria-label="Pilih proyek">
+          <div className="flex items-center gap-2.5" role="tablist" aria-label="Select project">
             {projects.map((project, index) => {
               const isActive = index === activeIndex;
               return (
@@ -469,7 +440,7 @@ export default function Projects() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Tampilkan proyek ${index + 1}: ${project.title}`}
+                  aria-label={`Show project ${index + 1}: ${project.title}`}
                   onClick={() => scrollToIndex(index)}
                   className={`h-2.5 rounded-full transition-all duration-300 ease-out ${
                     isActive
@@ -497,7 +468,7 @@ export default function Projects() {
         {/* Overlay Gelap Transparan + Blur Tipis */}
         <div
           onClick={closeDrawer}
-          className="absolute inset-0 bg-[#10222F]/45 backdrop-blur-[3px]"
+          className="absolute inset-0 bg-black/55 backdrop-blur-[3px]"
         />
 
         {/* Panel Drawer */}
@@ -506,42 +477,17 @@ export default function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-drawer-title"
-          className={`absolute right-0 top-0 flex h-full w-full flex-col bg-white shadow-[-20px_0_60px_rgba(16,34,47,0.18)] transition-transform sm:w-[68vw] md:w-[60vw] lg:w-[480px] ${
+          className={`absolute right-0 top-0 flex h-full w-full flex-col bg-white shadow-[-20px_0_60px_rgba(16,34,47,0.18)] transition-transform sm:w-[70vw] md:w-[62vw] lg:w-[520px] ${
             reducedMotion ? "duration-0" : "duration-300 ease-out"
           } ${isDrawerOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-          {/* Header Drawer: Navigasi antar proyek + Tombol Tutup (X) */}
-          <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => switchDrawerProject(-1)}
-                aria-label="Proyek sebelumnya"
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-[#10222F] transition-colors hover:border-[#3F6FF2] hover:bg-[#EAEFFD] hover:text-[#3F6FF2]"
-              >
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                </svg>
-                Prev
-              </button>
-              <button
-                type="button"
-                onClick={() => switchDrawerProject(1)}
-                aria-label="Proyek berikutnya"
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-[#10222F] transition-colors hover:border-[#3F6FF2] hover:bg-[#EAEFFD] hover:text-[#3F6FF2]"
-              >
-                Next
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                </svg>
-              </button>
-            </div>
-
+          {/* Header Drawer: Tombol Tutup (X) */}
+          <div className="flex items-center justify-end border-b border-slate-100 px-9 py-5 sm:px-14">
             <button
               ref={closeBtnRef}
               type="button"
               onClick={closeDrawer}
-              aria-label="Tutup detail proyek"
+              aria-label="Close project details"
               className="grid h-10 w-10 place-items-center rounded-full bg-[#EAEFFD] text-[#10222F] transition-all duration-200 hover:bg-[#3F6FF2] hover:text-white"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
@@ -552,9 +498,9 @@ export default function Projects() {
 
           {/* Konten Drawer (Scrollable secara mandiri) */}
           {selectedProject && (
-            <div className="flex-1 overflow-y-auto px-6 py-6">
+            <div className="flex-1 overflow-y-auto px-9 py-9 sm:px-14">
               {/* Gambar Utama — mengikuti rasio asli gambar */}
-              <div className="w-full overflow-hidden rounded-[18px] bg-[#EAEFFD] shadow-sm ring-1 ring-[#10222F]/5">
+              <div className="w-full overflow-hidden rounded-[8px] bg-[#EAEFFD] shadow-sm ring-1 ring-[#10222F]/5">
                 <ImageWithFallback
                   src={drawerImages[activeGalleryIdx] ?? selectedProject.image}
                   alt={`Preview ${selectedProject.title}`}
@@ -573,8 +519,8 @@ export default function Projects() {
                         key={imgSrc + idx}
                         type="button"
                         onClick={() => setActiveGalleryIdx(idx)}
-                        aria-label={`Tampilkan gambar ${idx + 1} dari ${selectedProject.title}`}
-                        className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-[10px] border-2 transition-all ${
+                        aria-label={`Show image ${idx + 1} of ${selectedProject.title}`}
+                        className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-[6px] border-2 transition-all ${
                           active
                             ? "border-[#3F6FF2] ring-2 ring-[#3F6FF2]/25"
                             : "border-transparent opacity-65 hover:opacity-100"
@@ -593,38 +539,33 @@ export default function Projects() {
                 </div>
               )}
 
-              {/* Tahun & Judul Proyek */}
-              <div className="mt-6 flex items-center gap-2.5">
-                <span className="rounded-full bg-[#EAEFFD] px-3 py-1 text-xs font-medium text-[#3F6FF2]">
-                  {selectedProject.year}
-                </span>
-                <span className="text-xs font-light text-[#10222F]/50">
-                  Proyek {(selectedIndex ?? 0) + 1} dari {projects.length}
-                </span>
-              </div>
+              {/* Tahun Proyek */}
+              <p className="mt-8 text-xs font-medium text-[#10222F]">
+                {selectedProject.year}
+              </p>
 
               <h3
                 id="project-drawer-title"
-                className="mt-2.5 text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]"
+                className="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-[#10222F] sm:text-[1.75rem]"
               >
-                {renderAccentedTitle(selectedProject.title)}
+                {selectedProject.title}
               </h3>
 
               {/* Deskripsi Lengkap */}
-              <p className="mt-4 text-sm font-light leading-[1.8] text-[#10222F]/75 sm:text-[15px]">
+              <p className="mt-6 text-sm font-light leading-[1.85] text-[#10222F]/75 sm:text-[15px]">
                 {selectedProject.description}
               </p>
 
               {/* Tech Stack */}
-              <div className="mt-7">
+              <div className="mt-9">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[#10222F]/60">
                   Tech Stack
                 </h4>
-                <ul className="mt-3 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-2.5">
                   {selectedProject.techStack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-full bg-[#EAEFFD] px-3.5 py-1.5 text-xs font-medium text-[#3F6FF2]"
+                      className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-medium text-[#10222F]"
                     >
                       {tech}
                     </li>
@@ -636,31 +577,42 @@ export default function Projects() {
 
           {/* Footer Drawer: Tombol Live Demo & Source Code */}
           {selectedProject && (
-            <div className="border-t border-slate-100 bg-white px-6 py-4">
-              <div className="grid grid-cols-2 gap-3">
-                <a
-                  href={selectedProject.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#3F6FF2] px-4 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2f5ee0] hover:shadow-md hover:shadow-[#3F6FF2]/30 active:translate-y-0"
-                >
-                  Live Demo
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
-                </a>
+            <div className="border-t border-slate-100 bg-white px-9 py-5 sm:px-14">
+              <div className="flex items-center justify-end gap-2.5">
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[6px] bg-[#3F6FF2] px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2f5ee0] hover:shadow-md hover:shadow-[#3F6FF2]/30 active:translate-y-0"
+                  >
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                    </svg>
+                    Live Demo
+                  </a>
+                )}
 
-                <a
-                  href={selectedProject.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-[6px] border border-[#3F6FF2]/35 bg-white px-4 py-3 text-sm font-medium text-[#10222F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3F6FF2] hover:bg-[#EAEFFD]/60 hover:text-[#3F6FF2] active:translate-y-0"
-                >
-                  <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  Source Code
-                </a>
+                {selectedProject.repoUrl && (
+                  <a
+                    href={selectedProject.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[#3F6FF2]/35 bg-white px-3.5 py-2 text-xs font-medium text-[#10222F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3F6FF2] hover:bg-[#EAEFFD]/60 hover:text-[#3F6FF2] active:translate-y-0"
+                  >
+                    <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    Source Code
+                  </a>
+                )}
+
+                {!selectedProject.demoUrl && !selectedProject.repoUrl && (
+                  <span className="inline-flex items-center gap-2 rounded-md bg-white px-3.5 py-2 text-xs font-medium text-[#10222F]/75">
+                    <span className="h-2 w-2 rounded-full bg-[#3F6FF2]" aria-hidden="true" />
+                    Ongoing
+                  </span>
+                )}
               </div>
             </div>
           )}
